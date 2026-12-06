@@ -15,7 +15,7 @@ Turn an Android phone into a self-hosted SMS gateway for your applications, webs
 ## Availability
 
 - **Google Play:** Currently in testing.
-- **Legacy edition (Android 4.1–6.0):** Signed APKs will be available through GitHub Releases.
+- **Legacy edition (Android 4.1–6.0):** [Download the latest signed APK](https://github.com/TechTank/SMSGateway/releases/latest).
 
 ## Getting started
 
