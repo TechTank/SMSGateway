@@ -1,5 +1,7 @@
 # SMS Gateway
 
+![SMS Gateway — Your phone. Your gateway. Your data.](assets/sms-gateway-banner.png)
+
 **Your phone. Your gateway. Your data.**
 
 Turn an Android phone into a self-hosted SMS gateway for your applications, websites and services without relying on a third-party SMS delivery service.
