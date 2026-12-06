@@ -42,3 +42,20 @@ side effects. MMS uses a different multipart POST format and is not handled
 by this example.
 
 These examples are independent integration code, not Android application source.
+
+## Local dashboard
+
+From this directory run `php -S 127.0.0.1:8080 -t dashboard` and open
+http://127.0.0.1:8080. The read-only dashboard displays counters and queue
+metadata; it never requests full message content. Keep the server bound
+to loopback, or build proper authentication before hosting it elsewhere.
+
+## Optional automatic reply
+
+`auto-reply.php` uses the gateway's SMS forwarding response header
+`text` to reply to an exact PING from one consenting test sender.
+Set SMSGW_REPLY_SENDER to that sender, SMSGW_EVENT_DIR to a private
+writable directory outside the webroot, and configure the same webhook
+secret as above. Keep event markers for the entire retry window;
+this is intentionally at-most-once and may lose a reply after a crash.
+Do not use these demos for unsolicited messaging.

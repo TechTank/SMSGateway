@@ -56,10 +56,15 @@ final class SmsGateway
     }
 
     public function status(): array { return $this->request('/api/v1/status'); }
-    public function queue(): array { return $this->request('/api/v1/queue?limit=250')['jobs']; }
-    public function send(string $phone, string $text, string $key): array
+    public function health(): array { return $this->request('/api/v1/health'); }
+    public function sims(): array { return $this->request('/api/v1/sims'); }
+    public function queue(int $limit = 250): array { return $this->request('/api/v1/queue?limit=' . max(1, min(250, $limit)))['jobs']; }
+    public function messages(int $limit = 100): array { return $this->request('/api/v1/messages?limit=' . max(1, min(250, $limit)))['messages']; }
+    public function access(string $phone): array { return $this->request('/api/v1/access/check?' . http_build_query(['phone' => $phone])); }
+    public static function newKey(): string { return bin2hex(random_bytes(16)); }
+    public function send(string $phone, string $text, string $key, string $sim = 'auto'): array
     {
         if (!preg_match('/^[A-Za-z0-9._:-]{1,128}$/D', $key)) throw new InvalidArgumentException('Invalid idempotency key.');
-        return $this->request('/api/v1/messages', ['phone'=>$phone, 'text'=>$text, 'sim'=>'auto'], $key);
+        return $this->request('/api/v1/messages', ['phone'=>$phone, 'text'=>$text, 'sim'=>$sim], $key);
     }
 }

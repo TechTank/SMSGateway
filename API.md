@@ -45,3 +45,6 @@ Use HTTPS, restrict the endpoint to authorized gateway devices, avoid logging qu
 Queue and message history responses are redacted by default. Full content requires explicit local configuration. Administrative writes require the corresponding local permission. Keep API tokens and private message content out of logs and public issue reports.
 
 See the [PHP examples](examples/php/README.md) for code and configuration.
+
+
+The [OpenAPI specification](docs/openapi.yaml) covers the core messaging endpoints. All versioned write operations require **Allow authenticated remote administration** enabled locally on the phone.

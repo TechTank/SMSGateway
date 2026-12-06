@@ -26,8 +26,11 @@ Turn an Android phone into a self-hosted SMS gateway for your applications, webs
 3. Test using Simulation mode before enabling cellular messaging.
 4. Configure a secure connection to your own applications.
 
-- [API reference](API.md)
-- [PHP integration examples](examples/php/README.md)
+- [Quick start](docs/quick-start.md)
+- [API reference](API.md) · [OpenAPI specification](docs/openapi.yaml)
+- [Integration examples: PHP, Python, JavaScript, PowerShell and cURL](examples/README.md)
+- [PHP dashboard](examples/php/README.md#local-dashboard)
+- [FAQ](FAQ.md) · [Troubleshooting](docs/troubleshooting.md) · [Changelog](CHANGELOG.md) · [Security](SECURITY.md)
 
 Use the gateway for authorized messaging only. Carrier charges and restrictions may apply.
 
